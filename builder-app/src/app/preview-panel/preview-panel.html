@@ -1,0 +1,104 @@
+<header class="panel-header">
+  <h2>Preview</h2>
+
+  @if (preview().status === 'ready' && preview().url) {
+    <a class="open" [href]="preview().url" target="_blank" rel="noopener">
+      {{ preview().url }} ↗
+    </a>
+  }
+
+  <button
+    type="button"
+    class="deploy"
+    (click)="deploy('netlify')"
+    [disabled]="deploying() !== null"
+    title="Build as static files and publish to Netlify"
+  >
+    {{ deploying() === 'netlify' ? 'Deploying…' : 'Deploy' }}
+  </button>
+</header>
+
+@if (deploying() !== null || deployed() !== null || deployError() !== null) {
+  <section class="deploy-result">
+    @if (deploying() !== null) {
+      <p class="deploy-status">Building static files…</p>
+    }
+
+    @if (deployed(); as result) {
+      <p class="deploy-status">
+        {{ result.fileCount }} files · {{ sizeLabel(result.sizeBytes) }}
+        <a [href]="result.download" download>Download zip</a>
+      </p>
+
+      @if (result.netlify?.url) {
+        <p class="deploy-live">
+          Live at
+          <a [href]="result.netlify!.url" target="_blank" rel="noopener">
+            {{ result.netlify!.url }} ↗
+          </a>
+          @if (result.netlify!.state !== 'ready') {
+            <span class="deploy-state">({{ result.netlify!.state }})</span>
+          }
+        </p>
+      }
+    }
+
+    @if (deployError(); as message) {
+      <p class="deploy-error">{{ message }}</p>
+    }
+  </section>
+}
+
+<div class="viewport">
+  @switch (preview().status) {
+    @case ('ready') {
+      @if (safeUrl(); as url) {
+        <!-- Cross-origin (its own ng serve port), so allow-same-origin grants the
+             framed app its real origin, not the builder's. -->
+        <iframe
+          [src]="url"
+          title="Generated app preview"
+          sandbox="allow-scripts allow-forms allow-popups allow-same-origin"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      }
+    }
+
+    @case ('building') {
+      <div class="placeholder">
+        <p class="title">Checking the build…</p>
+        <p class="detail">Running <code>npm run build</code>.</p>
+      </div>
+    }
+
+    @case ('starting') {
+      <div class="placeholder">
+        <p class="title">Starting dev server…</p>
+        <p class="detail">First start takes a few seconds while Angular compiles.</p>
+      </div>
+    }
+
+    @case ('error') {
+      <div class="placeholder error">
+        <p class="title">Preview unavailable</p>
+        <p class="detail">{{ preview().error }}</p>
+
+        @if (preview().detail) {
+          <button type="button" class="toggle" (click)="toggleDetail()">
+            {{ showDetail() ? 'Hide' : 'Show' }} output
+          </button>
+          @if (showDetail()) {
+            <pre class="log">{{ preview().detail }}</pre>
+          }
+        }
+      </div>
+    }
+
+    @default {
+      <div class="placeholder">
+        <p class="title">No preview yet</p>
+        <p class="detail">Describe an app in the chat panel to build one.</p>
+      </div>
+    }
+  }
+</div>

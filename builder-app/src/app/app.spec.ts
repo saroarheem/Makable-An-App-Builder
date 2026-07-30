@@ -14,10 +14,18 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the title', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, Makable');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Makable');
+  });
+
+  it('should render both panels', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('app-chat-panel')).toBeTruthy();
+    expect(compiled.querySelector('app-preview-panel')).toBeTruthy();
   });
 });

@@ -1,0 +1,114 @@
+<header class="panel-header">
+  <h2>Chat</h2>
+  @if (isFollowUp()) {
+    <span class="mode" title="Follow-up prompts resume this session and edit the existing files.">
+      editing
+    </span>
+  }
+  <label class="project">
+    <span>Project</span>
+    <span class="field">
+      <input
+        type="text"
+        [value]="projectId()"
+        (input)="onProjectInput($event)"
+        (blur)="commitProjectId()"
+        [disabled]="busy()"
+        [attr.aria-invalid]="projectId() === '' || null"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+        title="Lowercase letters, digits and hyphens. Anything else is converted as you type."
+      />
+      @if (projectId() === '') {
+        <small class="hint">Required — lowercase letters, digits, hyphens.</small>
+      }
+    </span>
+  </label>
+</header>
+
+<div class="transcript">
+  @for (message of messages(); track $index) {
+    @if (message.role === 'tool') {
+      <p class="tool-line">{{ message.text }}</p>
+    } @else {
+      <article class="message" [attr.data-role]="message.role">
+        <span class="who">{{ message.role }}</span>
+        <p>{{ message.text }}</p>
+      </article>
+    }
+  } @empty {
+    <p class="empty">
+      Describe the app you want. The agent builds it in
+      <code>makable-projects/{{ projectId() }}</code>.
+    </p>
+  }
+</div>
+
+@for (prompt of pending(); track prompt.id) {
+  <section class="approval" role="alertdialog" aria-label="Approval required">
+    <p class="approval-title">Approval needed</p>
+    <p class="approval-reason">{{ prompt.reason }}</p>
+    <pre class="approval-what">{{ prompt.summary }}</pre>
+    <div class="approval-actions">
+      <button type="button" class="approve" (click)="decide(prompt, true)" [disabled]="deciding() !== null">
+        Approve
+      </button>
+      <button type="button" class="decline" (click)="decide(prompt, false)" [disabled]="deciding() !== null">
+        Decline
+      </button>
+    </div>
+  </section>
+}
+
+@if (checkpoints().length > 0) {
+  <section class="history">
+    <button
+      type="button"
+      class="history-toggle"
+      (click)="toggleHistory()"
+      [attr.aria-expanded]="showHistory()"
+    >
+      <span class="caret">{{ showHistory() ? '▾' : '▸' }}</span>
+      History
+      <span class="count">{{ checkpoints().length }}</span>
+    </button>
+
+    @if (showHistory()) {
+      <ul>
+        @for (checkpoint of checkpoints(); track checkpoint.uuid) {
+          <li>
+            <button
+              type="button"
+              (click)="restore(checkpoint)"
+              [disabled]="busy() || restoring() !== null"
+              title="Restore the project's files to this point"
+            >
+              <span class="when">{{ clockTime(checkpoint) }}</span>
+              <span class="what">{{ checkpoint.description }}</span>
+              @if (restoring() === checkpoint.uuid) {
+                <span class="status">restoring…</span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+}
+
+<form class="composer" (submit)="$event.preventDefault(); send()">
+  <textarea
+    rows="3"
+    placeholder="Build a landing page with a signup form…"
+    [value]="draft()"
+    (input)="draft.set($any($event.target).value)"
+    (keydown)="onKeydown($event)"
+  ></textarea>
+
+  @if (busy()) {
+    <button type="button" class="stop" (click)="stop()">Stop</button>
+  } @else {
+    <button type="submit" [disabled]="!canSend()">Send</button>
+  }
+</form>

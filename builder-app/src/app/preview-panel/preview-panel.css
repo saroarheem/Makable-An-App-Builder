@@ -1,0 +1,172 @@
+/* Flex rather than fixed grid rows: the deploy result appears and disappears
+   between the header and the viewport, and the viewport must keep the slack
+   either way. */
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg);
+}
+
+:host > .viewport {
+  flex: 1;
+  min-height: 0;
+}
+
+.deploy {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.deploy:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.deploy-result {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.deploy-result p {
+  margin: 0;
+}
+
+.deploy-status {
+  color: var(--text-muted);
+}
+
+.deploy-status a,
+.deploy-live a {
+  margin-left: 0.5rem;
+  color: var(--accent);
+}
+
+.deploy-state {
+  margin-left: 0.35rem;
+  color: var(--text-muted);
+}
+
+.deploy-error {
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.open {
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.open:hover {
+  color: var(--accent);
+}
+
+.panel-header h2 {
+  /* Pushes the URL and the Deploy button to the right as one group. */
+  margin: 0 auto 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.viewport {
+  position: relative;
+  min-height: 0;
+  display: grid;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.placeholder {
+  margin: auto;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.placeholder .title {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.placeholder .detail {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.placeholder code {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.9em;
+}
+
+.placeholder.error {
+  max-width: 44rem;
+}
+
+.placeholder.error .title {
+  color: var(--danger);
+}
+
+.toggle {
+  margin-top: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.log {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem;
+  max-height: 22rem;
+  overflow: auto;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

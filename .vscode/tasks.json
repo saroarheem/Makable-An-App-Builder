@@ -3,8 +3,10 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "builder-app: serve",
       "type": "npm",
       "script": "start",
+      "path": "builder-app",
       "isBackground": true,
       "problemMatcher": {
         "owner": "typescript",
@@ -21,8 +23,10 @@
       }
     },
     {
+      "label": "builder-app: test",
       "type": "npm",
       "script": "test",
+      "path": "builder-app",
       "isBackground": true,
       "problemMatcher": {
         "owner": "typescript",
@@ -37,6 +41,20 @@
           }
         }
       }
+    },
+    {
+      "label": "server: dev",
+      "type": "npm",
+      "script": "dev",
+      "path": "server",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "dev: both",
+      "dependsOn": ["server: dev", "builder-app: serve"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
     }
   ]
 }

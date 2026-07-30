@@ -1,0 +1,48 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Dependencies
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# package-lock.json is deliberately NOT ignored. It is committed so installs are
+# reproducible and so copies of this template resolve the same dependency tree.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Caches
+/.angular/cache
+.sass-cache/
+/coverage
+__screenshots__/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/*
+
+# System files
+.DS_Store
+Thumbs.db
